@@ -17,7 +17,8 @@ na sémantické HTML, CSS media rules a přístupnost podle WCAG 2.2 AA.
 - Sémantické HTML renderované Reactem: jediný `h1`, logická struktura nadpisů,
   skip link se zaostřením `<main>` přes `useRef` a plná ovladatelnost klávesnicí.
   Interakce zůstávají nativní (`details`/`summary`, odkazy), bez zbytečného JS.
-  Pokud se skript nenačte, `<noscript>` nabídne odkaz na zprávu o přístupnosti.
+  Pokud se skript nenačte, zůstane v `#root` krátká sémantická záloha s odkazem
+  na zprávu o přístupnosti (bez `<noscript>` alertu ve WAVE).
 - Text a rozestupy v relativních jednotkách, použitelnost od nejmenšího telefonu
   po široký monitor a při kořenovém písmu 16/32/64 px (200 % a zátěžový test).
 - Podrobné vyhodnocení kritérií a nálezy jsou v [ACCESSIBILITY.md](ACCESSIBILITY.md).
@@ -26,7 +27,7 @@ na sémantické HTML, CSS media rules a přístupnost podle WCAG 2.2 AA.
 
 | Cesta | Obsah |
 | --- | --- |
-| `index.html` | Vstupní dokument Vite, mount point `#root` a `<noscript>` záloha |
+| `index.html` | Vstupní dokument Vite, mount point `#root` se sémantickou zálohou |
 | `src/main.jsx` | Připojení Reactu a import stylů |
 | `src/App.jsx` | Všechny sekce a komponenty stránky |
 | `css/style.css` | Styly, šest povinných media rules, kombinace a tiskový styl |
