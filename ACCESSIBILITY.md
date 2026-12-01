@@ -16,8 +16,10 @@ bylo ve verzi 2.2 odstraněno, proto se nevyhodnocuje).
   alternativ, názvů odkazů, struktury a pořadí nadpisů.
 - **WAVE** (online report): finální stav **0 Errors, 0 Contrast Errors, 0 Alerts**.
   Původní alert „Possible heading“ u loga byl opraven (viz nález 5), upozornění
-  „Long alternative text“ a „Underlined text“ opravena v nálezu 9; zbylé
-  informativní položky jsou seznamy funkcí a strukturálních prvků, nikoli chyby.
+  „Long alternative text“ a „Underlined text“ opravena v nálezu 9. Přepis do Reactu
+  dočasně vrátil „Long alternative text“ a přidal „Noscript element“; oba jsou
+  vyřešené v nálezu 10. Zbylé informativní položky jsou seznamy funkcí
+  a strukturálních prvků, nikoli chyby.
 - **Klávesnice**: reálně stisknut Tab 34×, navíc Shift+Tab a Enter. Pořadí fokusu:
   skip link → logo → 10 položek navigace → 2 CTA v úvodu → 3 e-mailové odkazy
   u projektů → „Poslat mi meme“ → „Podívat se na můj postup“ → 6 shrnutí FAQ
@@ -130,4 +132,4 @@ stavu *Nesplněno*.
 | 7 | Zátěžový test 400 % textu: lepivá hlavička vyrostla na 769 px a zakrývala zaostřený odkaz. Odebrán `position: sticky`; fokus už nemůže být hlavičkou překryt. | `ad5c47b` |
 | 8 | Nový redesign při 200 % textu vytvořil vodorovný posuvník (pevné grid sloupce `minmax(12rem, 18rem)` a `minmax(11rem, 15rem)`). Sloupce nahrazeny `flex-wrap` s `min()` basis, karty létají do jednoho sloupce, dlouhá slova dostala `overflow-wrap: anywhere`. Při 16/32/64 px kořenového písma je `document.scrollWidth === clientWidth` a žádný prvek nepřetéká. | `8fedeaa` |
 | 9 | WAVE po přidání brainrot sekce hlásil 2Alerts: „Long alternative text“ u ilustrace a „Underlined text“ u neodkazového `<span class="jmeno">`. Alt zkrácen na 90 znaků, jméno zvýrazněno pozadím a tučností bez `text-decoration`. | `58a20bf` |
-| 10 | Přepis do Reactu přinesl riziko prázdné stránky bez JavaScriptu a ztráty fokusu skip linku. Do vstupního HTML přidán `<noscript>` s odkazem na zprávu o přístupnosti, `<main>` dostal `tabIndex={-1}` a `useRef`, aby Enter na skip linku znovu zaostřil hlavní obsah. Všechna media rules, nativní FAQ i tiskový styl zůstaly zachovány. | `bb521c1` |
+| 10 | Přepis do Reactu přinesl riziko prázdné stránky bez JavaScriptu a ztráty fokusu skip linku. `<main>` dostal `tabIndex={-1}` a `useRef`, aby Enter na skip linku znovu zaostřil hlavní obsah. První nasazení React verze mělo ve WAVE 2 alerty: „Noscript element“ a příliš dlouhý `alt` Kanté ilustrace (101 znaků). Záloha proto přesunuta do sémantického obsahu `#root` (bez `<noscript>`) a alt zkrácen na 78 znaků; WAVE je znovu 0/0/0. Media rules, nativní FAQ i tiskový styl zůstaly zachovány. | `9c1c0d9` |
