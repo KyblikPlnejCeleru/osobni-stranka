@@ -1,1 +1,1 @@
-export const pocitadlo = 802;
+export const pocitadlo = 803;
