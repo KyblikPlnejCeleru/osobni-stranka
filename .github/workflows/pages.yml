@@ -24,13 +24,25 @@ jobs:
       - name: Stažení kódu
         uses: actions/checkout@v4
 
+      - name: Nastavení Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalace závislostí
+        run: npm ci
+
+      - name: Sestavení Reactu
+        run: npm run build
+
       - name: Nastavení Pages
         uses: actions/configure-pages@v5
 
       - name: Nahrání webu
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: dist
 
       - name: Nasazení
         id: deployment
