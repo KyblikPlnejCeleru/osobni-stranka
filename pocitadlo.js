@@ -1,1 +1,1 @@
-export const pocitadlo = 40;
+export const pocitadlo = 41;
