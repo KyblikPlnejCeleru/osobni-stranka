@@ -654,6 +654,42 @@ section { margin-block: 3rem 4rem; }
   box-shadow: var(--stin-karty);
 }
 
+/* Fotbalový bonus: N'Golo Kanté */
+.kante-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background-color: var(--barva-karty);
+  background-image: radial-gradient(circle at 15% 20%, rgb(90 169 255 / 25%), transparent 60%);
+  border: 2px solid var(--barva-okraje);
+  border-radius: 1.25rem;
+  box-shadow: var(--stin-karty);
+}
+
+.kante-text {
+  flex: 1 1 20rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.kante-text .brainrot-badge {
+  background-color: var(--barva-zdrazneni);
+  color: var(--barva-tlacitko-textu);
+}
+
+.kante-obrazek {
+  flex: 0 1 18rem;
+  width: min(100%, 18rem);
+  min-width: 0;
+  height: auto;
+  border: 2px solid var(--barva-okraje);
+  border-radius: 1rem;
+  box-shadow: var(--stin-karty);
+}
+
 /* Časté otázky */
 .faq {
   display: grid;
@@ -938,6 +974,8 @@ section { margin-block: 3rem 4rem; }
   .karta,
   .brainrot-panel,
   .brainrot-obrazek,
+  .kante-panel,
+  .kante-obrazek,
   .faq-polozka,
   .audity-panel,
   .audity-mrize > div,
@@ -1086,6 +1124,8 @@ section { margin-block: 3rem 4rem; }
   .karta,
   .brainrot-panel,
   .brainrot-obrazek,
+  .kante-panel,
+  .kante-obrazek,
   .faq-polozka,
   .audity-panel,
   .audity-mrize > div,
@@ -1160,6 +1200,7 @@ section { margin-block: 3rem 4rem; }
   .tlacitko,
   .hero-vzor,
   .brainrot-obrazek,
+  .kante-obrazek,
   .site-footer a,
   .faq-polozka summary::before {
     display: none !important;
@@ -1170,6 +1211,7 @@ section { margin-block: 3rem 4rem; }
   .citace,
   .kontakt-panel,
   .brainrot-panel,
+  .kante-panel,
   .audity-panel,
   .faq-polozka,
   .audity-mrize > div,
