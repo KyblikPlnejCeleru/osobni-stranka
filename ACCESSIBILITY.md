@@ -9,21 +9,24 @@ bylo ve verzi 2.2 odstraněno, proto se nevyhodnocuje).
 - **Lighthouse** (Chrome DevTools, kategorie Accessibility): výchozí skóre 95, nález
   `color-contrast` opraven (viz nález 1). Závěrečný audit nasazené stránky:
   **Accessibility 100, Best Practices 100, SEO 100**, bez nálezů.
-- **W3C Nu HTML Checker**: `index.html` prošel bez chyb a upozornění.
+- **W3C Nu HTML Checker**: vstupní `index.html` prošel bez chyb a upozornění;
+  vyrenderované DOM bylo navíc zkontrolováno na duplicitní `id`, jediné `h1`,
+  platné cíle `aria-labelledby` a hlavičky tabulky s `scope`.
 - **axe-core** (součást Lighthouse): použit pro automatickou kontrolu kontrastu,
   alternativ, názvů odkazů, struktury a pořadí nadpisů.
 - **WAVE** (online report): finální stav **0 Errors, 0 Contrast Errors, 0 Alerts**.
   Původní alert „Possible heading“ u loga byl opraven (viz nález 5), upozornění
   „Long alternative text“ a „Underlined text“ opravena v nálezu 9; zbylé
   informativní položky jsou seznamy funkcí a strukturálních prvků, nikoli chyby.
-- **Klávesnice**: reálně stisknut Tab 30×, navíc Shift+Tab a Enter. Pořadí fokusu:
-  skip link → logo → 9 položek navigace → 2 CTA v úvodu → 3 e-mailové odkazy
-  u projektů → „Poslat mi meme“ → 5 shrnutí FAQ → e-mail → GitHub → „Napsat e-mail“
-  → 3 odkazy v patičce. Fokus má viditelný 3px outline; skip link se po Enteru
-  zaostří na `<main>` (viz nález 6) a Enter na `<summary>` rozbaluje odpověď.
+- **Klávesnice**: reálně stisknut Tab 34×, navíc Shift+Tab a Enter. Pořadí fokusu:
+  skip link → logo → 10 položek navigace → 2 CTA v úvodu → 3 e-mailové odkazy
+  u projektů → „Poslat mi meme“ → „Podívat se na můj postup“ → 6 shrnutí FAQ
+  → e-mail → GitHub → „Napsat e-mail“ → 3 odkazy v patičce. Fokus má viditelný
+  3px outline; skip link se po Enteru zaostří na `<main>` přes `useRef` (viz nález 6
+  a nový nález 10) a Enter na `<summary>` rozbaluje odpověď.
 - **Přiblížení a media rules**: zvětšení kořenového písma na 16 px, 32 px i 64 px
   (200 % a zátěžový ekvivalent 400 %) ověřeno bez vodorovného posuvníku, bez
-  překrytí fokusu a bez přetečení vnitřních prvků – i se všemi pěti odpověďmi FAQ
+  překrytí fokusu a bez přetečení vnitřních prvků – i se všemi šesti odpověďmi FAQ
   rozbalenými (viz nález 8). Původní zátěžový test 400 % vedl k odebrání lepivé
   hlavičky (viz nález 7). Jednotlivé `@media` bloky (`prefers-color-scheme`,
   `prefers-contrast`, `prefers-reduced-motion`, `prefers-reduced-transparency`,
@@ -43,13 +46,13 @@ stavu *Nesplněno*.
 
 | Kritérium | Úroveň | Stav | Zdůvodnění |
 | --- | --- | --- | --- |
-| 1.1.1 Non-text Content | A | Splněno | Sdílené obrázky mají výstižné `alt`; dekorativní hvězdička má `alt=""`, SVG mají `role="img"` a popisek. |
+| 1.1.1 Non-text Content | A | Splněno | Sdílené obrázky mají výstižné `alt` (včetně vlastních ilustrací Tung Tung Tung Sahur a N’Golo Kanté); dekorativní SVG mají `alt=""`. |
 | 1.2.1 Audio-only and Video-only | A | Nevztahuje se | Stránka neobsahuje audio ani video. |
 | 1.2.2 Captions (Prerecorded) | A | Nevztahuje se | Stránka neobsahuje synchronizované médium. |
 | 1.2.3 Audio Description or Media Alternative | A | Nevztahuje se | Stránka neobsahuje video. |
 | 1.2.4 Captions (Live) | AA | Nevztahuje se | Stránka neobsahuje živé vysílání. |
 | 1.2.5 Audio Description (Prerecorded) | AA | Nevztahuje se | Stránka neobsahuje video s audiostopou. |
-| 1.3.1 Info and Relationships | A | Splněno | `header`, `nav`, `main`, 10 sekcí, `footer`, seznamy, definition listy statistik a auditních razítek, časová osa, tabulka s `caption` a `th scope`, nativní `details`/`summary` FAQ a brainrot panel s `ul`. |
+| 1.3.1 Info and Relationships | A | Splněno | React komponenty renderují `header`, `nav`, `main`, 11 sekcí, `footer`, seznamy, definition listy statistik a auditních razítek, časovou osu, tabulku s `caption` a `th scope`, nativní `details`/`summary` FAQ i panely brainrot a Kanté s `ul`. |
 | 1.3.2 Meaningful Sequence | A | Splněno | Pořadí v DOM je stejné jako vizuální pořadí; obsah není přesouván pomocí CSS. |
 | 1.3.3 Sensory Characteristics | A | Splněno | Pokyny ani odkazy nespoléhají na barvu, tvar ani polohu. |
 | 1.3.4 Orientation | AA | Splněno | Rozvržení je tekuté, žádné uzamčení orientace. |
@@ -58,7 +61,7 @@ stavu *Nesplněno*.
 | 1.4.2 Audio Control | A | Nevztahuje se | Stránka nepřehrává zvuk. |
 | 1.4.3 Contrast (Minimum) | AA | Splněno | Text splňuje 4,5:1 v obou schématech; tlačítko opraveno commitem `14aeff7`. |
 | 1.4.4 Resize Text | AA | Splněno | Velikosti jsou v `rem`/`em`, kořenové písmo 16/32/64 px funguje bez ztráty obsahu (viz nález 8). |
-| 1.4.5 Images of Text | AA | Splněno | Všechny texty jsou skutečný text; ilustrace včetně Tung Tung Tung Sahur neobsahují vykreslený text. |
+| 1.4.5 Images of Text | AA | Splněno | Všechny texty jsou skutečný text; ilustrace včetně Tung Tung Tung Sahur a N’Golo Kanté neobsahují vykreslený text. |
 | 1.4.10 Reflow | AA | Splněno | Mobile-first rozvržení, `max-width: 100 %`, žádný vodorovný posuvník stránky. |
 | 1.4.11 Non-text Contrast | AA | Splněno | Okraje `#767676`/`#a0aab5` a 3px fokusový outline mají ≥ 3:1. |
 | 1.4.12 Text Spacing | AA | Splněno | Řádkování 1,6, mezery v `rem`, `overflow-wrap: anywhere` u tabulky; nic se nepřekrývá. |
@@ -68,7 +71,7 @@ stavu *Nesplněno*.
 
 | Kritérium | Úroveň | Stav | Zdůvodnění |
 | --- | --- | --- | --- |
-| 2.1.1 Keyboard | A | Splněno | Všechny interakce jsou nativní odkazy a `<details>`/`<summary>`; žádné JavaScriptové zástupce. |
+| 2.1.1 Keyboard | A | Splněno | React pouze renderuje nativní odkazy a `<details>`/`<summary>`; fokus skip linku je řízen `useRef`, žádné JavaScriptové napodobeniny ovládacích prvků. |
 | 2.1.2 No Keyboard Trap | A | Splněno | Žádné modalní okno ani fokusová past; skip link umožňuje únik. |
 | 2.1.4 Character Key Shortcuts | A | Nevztahuje se | Žádné klávesové zkratky. |
 | 2.2.1 Timing Adjustable | A | Nevztahuje se | Žádné časové limity. |
@@ -78,8 +81,8 @@ stavu *Nesplněno*.
 | 2.4.2 Page Titled | A | Splněno | `<title>potok – student, který tvoří přístupný web</title>`. |
 | 2.4.3 Focus Order | A | Splněno | Pořadí Tab odpovídá logickému pořadí obsahu. |
 | 2.4.4 Link Purpose (In Context) | A | Splněno | Navigační i kontaktní odkazy mají výstižný text. |
-| 2.4.5 Multiple Ways | AA | Splněno | Hlavní navigace s 9 položkami, skip link, CTA v sekcích, FAQ a odkazy v patičce. |
-| 2.4.6 Headings and Labels | AA | Splněno | Jeden `h1`, deset sekcí `h2`, karty a kroky `h3`, navigace má `aria-label`. |
+| 2.4.5 Multiple Ways | AA | Splněno | Hlavní navigace s 10 položkami, skip link, CTA v sekcích (i „Podívat se na můj postup“), FAQ a odkazy v patičce. |
+| 2.4.6 Headings and Labels | AA | Splněno | Jeden `h1`, jedenáct sekcí `h2`, karty a kroky `h3`, navigace má `aria-label`. |
 | 2.4.7 Focus Visible | AA | Splněno | `:focus-visible` = 3px outline s 3px offsetem; vynucené barvy používají `Highlight`. |
 | 2.4.11 Focus Not Obscured (Minimum) | AA | Splněno | Hlavička už není lepivá a `scroll-padding-top: 12rem`/`6rem` zajišťuje odstup (opravy `46dc041`, `ad5c47b`). |
 | 2.5.1 Pointer Gestures | A | Nevztahuje se | Žádné gesta ani multitouch. |
@@ -98,7 +101,7 @@ stavu *Nesplněno*.
 | 3.2.1 On Focus | A | Splněno | Zaostření jen zvýrazní prvek, nemění kontext ani rozvržení. |
 | 3.2.2 On Input | A | Nevztahuje se | Stránka nemá vstupy, které by měnily kontext. |
 | 3.2.3 Consistent Navigation | AA | Splněno | Jediná stránka, navigace se na všech částech stejná. |
-| 3.2.4 Consistent Identification | AA | Splněno | „Jak pracuji“, „Deník“, „Projekty“ a „Kontakt“ jsou pojmenovány stejně v navigaci, nadpisech i CTA. |
+| 3.2.4 Consistent Identification | AA | Splněno | „Jak pracuji“, „Deník“, „Projekty“, „Kanté“ a „Kontakt“ jsou pojmenovány stejně v navigaci, nadpisech i CTA. |
 | 3.2.6 Consistent Help | A | Splněno | Kontakt a odkaz na zprávu o přístupnosti jsou trvale v patičce i v sekci Kontakt. |
 | 3.3.1 Error Identification | A | Nevztahuje se | Žádné formuláře, tudíž žádné chyby vstupu. |
 | 3.3.2 Labels or Instructions | A | Nevztahuje se | Žádné formuláře ani pole vyžadující pokyny. |
@@ -127,3 +130,4 @@ stavu *Nesplněno*.
 | 7 | Zátěžový test 400 % textu: lepivá hlavička vyrostla na 769 px a zakrývala zaostřený odkaz. Odebrán `position: sticky`; fokus už nemůže být hlavičkou překryt. | `ad5c47b` |
 | 8 | Nový redesign při 200 % textu vytvořil vodorovný posuvník (pevné grid sloupce `minmax(12rem, 18rem)` a `minmax(11rem, 15rem)`). Sloupce nahrazeny `flex-wrap` s `min()` basis, karty létají do jednoho sloupce, dlouhá slova dostala `overflow-wrap: anywhere`. Při 16/32/64 px kořenového písma je `document.scrollWidth === clientWidth` a žádný prvek nepřetéká. | `8fedeaa` |
 | 9 | WAVE po přidání brainrot sekce hlásil 2Alerts: „Long alternative text“ u ilustrace a „Underlined text“ u neodkazového `<span class="jmeno">`. Alt zkrácen na 90 znaků, jméno zvýrazněno pozadím a tučností bez `text-decoration`. | `58a20bf` |
+| 10 | Přepis do Reactu přinesl riziko prázdné stránky bez JavaScriptu a ztráty fokusu skip linku. Do vstupního HTML přidán `<noscript>` s odkazem na zprávu o přístupnosti, `<main>` dostal `tabIndex={-1}` a `useRef`, aby Enter na skip linku znovu zaostřil hlavní obsah. Všechna media rules, nativní FAQ i tiskový styl zůstaly zachovány. | `bb521c1` |
