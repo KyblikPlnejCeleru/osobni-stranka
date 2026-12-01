@@ -63,7 +63,7 @@ const kanteStavy = [
 ];
 const faq = [
   ['Proč řešíš přístupnost už u školního webu?', 'Protože přístupnost není dekorace navíc, ale základ dobrého HTML. Když odkaz funguje s klávesnicí a text má kontrast, prospěje to každému.'],
-  ['Funguje stránka bez JavaScriptu?', 'React verze bez JavaScriptu nenačte obsah, proto je v HTML záloha s odkazem na zprávu o přístupnosti. Po načtení jsou ale FAQ a odkazy nativní prvky bez vlastních skriptů.'],
+  ['Funguje stránka bez JavaScriptu?', 'Bez JavaScriptu se nenačte plný React obsah, ale v kořeni dokumentu zůstane krátká sémantická záloha s odkazem na zprávu o přístupnosti. Po načtení jsou FAQ a odkazy nativní prvky bez vlastních skriptů.'],
   ['Projde se N’Golo Kanté na webu?', 'Ano jako motiv, ne jako oficiální spolupráce. Ilustrace je vlastní, bez textu v obrázku a s popisným altem – stejně jako Tung Tung Tung Sahur.'],
   ['Co znamená „Sigeon Pex“?', 'Je to moje interní označení pro režim, kdy se sémantika potká s internetovým chaosem. V praxi znamená: udělat věci pořádně a přitom si u toho hrát.'],
   ['Kde najdu zprávu o přístupnosti?', 'V patičce je odkaz „Zpráva o přístupnosti“. Najdete v ní 55 kritérií WCAG 2.2 A/AA a deset konkrétních nálezů s hashi oprav.'],
@@ -291,7 +291,7 @@ function Kante() {
         <img
           className="kante-obrazek"
           src="assets/img/kante.svg"
-          alt="Vlastní ilustrace fotbalisty v modrém dresu uprostřed hřiště s míčem, inspirovaná hráčem N’Golo Kanté"
+          alt="Vlastní ilustrace fotbalisty v modrém dresu s míčem, inspirovaná N’Golo Kantém"
           width="640"
           height="640"
           loading="lazy"
